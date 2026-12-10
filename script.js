@@ -15,7 +15,7 @@ const rankPos = r => (r === 'A' ? 1 : r === 'J' ? 11 : r === 'Q' ? 12 : r === 'K
 const posRank = p => (p === 1 || p === 14 ? 'A' : p === 11 ? 'J' : p === 12 ? 'Q' : p === 13 ? 'K' : String(p));
 const cardName = c => (c.rank === 'JOKER' ? 'Joker' : `${RANK_NAME[c.rank] || c.rank} of ${SUIT_NAME[c.suit]}`);
 function cardPoints(c) {
-  if (c.rank === 'JOKER') return 50;
+  if (c.rank === 'JOKER') return 40;
   if (c.rank === '2' || c.rank === 'A') return 20;
   return rankPos(c.rank) >= 8 ? 10 : 5;
 }
@@ -117,8 +117,8 @@ function startRound() {
   G.round++; G.startingPlayer = 1 - G.startingPlayer; G.currentPlayer = G.startingPlayer;
   G.players = G.players.map(p => newPlayer(p.total));
   G.players.forEach(p => { p.hand = deck.splice(0, 20); p.stash = deck.splice(0, 11); });
-  G.drawPile = deck; G.discardPile = []; G.melds = {}; G.roundResult = null;
-  G.turn = { mustUse: null }; G.phase = 'handover'; G.status = 'inRound';
+  G.drawPile = deck; G.discardPile = []; G.ymelds = {}; G.roundResult = null;
+  G.turn = { mustUse: null }; G.phase = 'handover';G.status = 'inRound';
   return res(true, `Round ${G.round} begins. ${pname(G.currentPlayer)} goes first.`);
 }
 function nextRound() {
